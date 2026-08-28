@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   PODO FRIEND — Design System
+   One warm amber mascot + coral brand accent
+   ═══════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* Brand */
+    --coral:        #FF6B4A;
+    --coral-dark:   #D94430;
+    --coral-muted:  #FFF0ED;
+
+    /* Surface */
+    --bg:           #F7F5F2;
+    --card:         #FFFFFF;
+    --border:       #E8E4DF;
+    --border-heavy: #D5CFC8;
+
+    /* Text */
+    --text-primary:   #1C1917;
+    --text-secondary: #6B6560;
+    --text-muted:     #A39E99;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    user-select: none;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', system-ui, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+  }
+
+  button, input, textarea, select {
+    font-family: 'Nunito', system-ui, sans-serif;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   3D PUSH BUTTONS  (Duolingo-style)
+   ═══════════════════════════════════════════════ */
+
+.duo-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  border-radius: 14px;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Coral — primary CTA */
+.duo-btn-coral {
+  background: #FF6B4A;
+  color: #fff;
+  box-shadow: 0 4px 0 #C4330E;
+}
+.duo-btn-coral:hover  { background: #FF7D5F; }
+.duo-btn-coral:active { transform: translateY(3px); box-shadow: 0 1px 0 #C4330E; }
+
+/* White — secondary */
+.duo-btn-white {
+  background: #fff;
+  color: #44403C;
+  box-shadow: 0 4px 0 #D5CFC8;
+  border: 2px solid #E8E4DF;
+}
+.duo-btn-white:hover  { background: #FFF9F7; border-color: #FFD1C7; color: #D94430; }
+.duo-btn-white:active { transform: translateY(3px); box-shadow: 0 1px 0 #D5CFC8; }
+
+/* Ghost */
+.duo-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+.duo-btn-ghost:hover { background: #F0EDE9; color: var(--text-primary); }
+
+/* ═══════════════════════════════════════════════
+   CARDS
+   ═══════════════════════════════════════════════ */
+
+/* Standard card */
+.podo-card {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 2px 0 var(--border-heavy);
+}
+
+/* Accent coral card */
+.podo-card-coral {
+  background: #fff;
+  border: 1.5px solid #FFD4CA;
+  border-radius: 20px;
+  box-shadow: 0 3px 0 #FF6B4A;
+}
+
+/* Sky / break mode */
+.podo-card-sky {
+  background: #F0F9FF;
+  border: 1.5px solid #BAE6FD;
+  border-radius: 20px;
+  box-shadow: 0 3px 0 #38BDF8;
+}
+
+/* ═══════════════════════════════════════════════
+   MASCOT AMBIENT GLOW RINGS
+   ═══════════════════════════════════════════════ */
+
+@keyframes glowCoral {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(255,107,74,0.30); }
+  50%       { box-shadow: 0 0 0 10px rgba(255,107,74,0); }
+}
+@keyframes glowSky {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(56,189,248,0.30); }
+  50%       { box-shadow: 0 0 0 10px rgba(56,189,248,0); }
+}
+
+.mascot-glow      { animation: glowCoral 2.8s ease-in-out infinite; }
+.mascot-glow-sky  { animation: glowSky   2.8s ease-in-out infinite; }
+
+/* ═══════════════════════════════════════════════
+   BADGE / PILL SHINE
+   ═══════════════════════════════════════════════ */
+
+@keyframes shine {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(260%)  skewX(-20deg); }
+}
+.badge-shine {
+  position: relative;
+  overflow: hidden;
+}
+.badge-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  animation: shine 4s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════
+   INPUT
+   ═══════════════════════════════════════════════ */
+
+.podo-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: #F7F5F2;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
+}
+.podo-input:focus {
+  border-color: #FF6B4A;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255,107,74,0.13);
+}
+
+/* ═══════════════════════════════════════════════
+   PROGRESS BAR
+   ═══════════════════════════════════════════════ */
+
+.podo-progress {
+  height: 10px;
+  background: #EDE9E4;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.podo-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #FF8C6E, #FF6B4A);
+  transition: width 0.4s ease;
+}
+.podo-progress-fill-sky {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #7DD3FC, #38BDF8);
+  transition: width 0.4s ease;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D5CFC8; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #B5AFA9; }
+
+/* ═══════════════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════════════ */
+
+::selection { background: #FFE0D9; color: #D94430; }

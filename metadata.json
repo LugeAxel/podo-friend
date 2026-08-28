@@ -1,0 +1,6 @@
+{
+  "name": "Podo Friend",
+  "description": "Minimalist AI focus companion and wellbeing MVP with mood check-in survey, Pomodoro focus room with interactive event-driven AI companion, and Podo Chat for stress and reflection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
